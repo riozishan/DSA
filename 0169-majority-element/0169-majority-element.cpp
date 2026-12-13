@@ -3,14 +3,17 @@ public:
     int majorityElement(vector<int>& nums) {
         int ele;
         int n = nums.size();
-        unordered_map<int, int> mp;
-        for(int i = 0; i<n; i++){
-            mp[nums[i]]++;
-        }
-        for(auto it: mp){
-            if(it.second > (n/2)){
-                ele = it.first;
-                break;
+        int cnt = 0;
+        for(int i = 0; i<n;i++){
+            if(cnt==0){
+                cnt = 1;
+                ele = nums[i];
+            }
+            else if(ele==nums[i]){
+                cnt++;
+            }
+            else{
+                cnt--;
             }
         }
         return ele;
